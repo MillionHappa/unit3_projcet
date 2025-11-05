@@ -1,0 +1,1221 @@
+<DrawerClickableItem@MDNavigationDrawerItem>
+    focus_color: "#e7e4c0"
+    text_color: "#4a4939"
+    icon_color: "#4a4939"
+    ripple_color: "#c5bdd2"
+    selected_color: "#0c6c4d"
+
+
+<DrawerLabelItem@MDNavigationDrawerItem>
+    text_color: "#4a4939"
+    icon_color: "#4a4939"
+    focus_behavior: False
+    selected_color: "#4a4939"
+    _no_ripple_effect: True
+
+MDScreen:
+
+    MDNavigationLayout:
+
+        MDScreenManager:
+            id: screen_manager
+            HomeScreen:
+                name: "Home"
+            SignupScreen:
+                name: "Signup"
+            LoginScreen:
+                name: "Login"
+            MenuScreen:
+                name: "Menu"
+            TakeOrderScreen:
+                name: "TakeOrder"
+            CheckScreen:
+                name:"Check"
+            SuccessOrderScreen:
+                name: "Success"
+            ErrorOrderScreen:
+                name: "Error"
+            DescriptionScreen:
+                name: "Description"
+            CheckOrderScreen:
+                name: "CheckOrder"
+            InventoryScreen:
+                name: "Inventory"
+            InventoryOrderScreen:
+                name: "InventoryOrder"
+            LedgerScreen:
+                name: "Ledger"
+
+        MDTopAppBar:
+            id: topbar
+            title: "Candlique"
+            elevation: 4
+            pos_hint: {"top": 2} #when not home it is 1
+            md_bg_color: "e7e4c0"
+            specific_text_color: "#4a4939"
+            left_action_items:[['menu', lambda x: nav_drawer.set_state("open")]]
+
+        MDNavigationDrawer:
+            id: nav_drawer
+#            md_bg_color: "#f7f4e7"
+            radius: (0, 16, 16, 0)
+
+#            MDNavigationDrawerMenu:
+            NavigationMenu:
+                screen_manager: screen_manager
+                nav_drawer: nav_drawer
+
+<NavigationMenu>:
+    MDNavigationDrawerHeader:
+        title: "Candlique"
+        title_color: "#4a4939"
+        font_family: "JetBrainsMono"
+        spacing: "4dp"
+        padding: "12dp", 0, 0, "56dp"
+
+    MDNavigationDrawerLabel:
+        text: "Menu"
+
+    DrawerClickableItem:
+        icon: "home"
+        text: "Home"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "Menu"
+
+    DrawerClickableItem:
+        icon: "note-edit"
+        text: "Take Order"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "TakeOrder"
+
+    DrawerClickableItem:
+        icon: "newspaper-variant"
+        text: "Description"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "Description"
+
+    DrawerClickableItem:
+        icon: "list-box-outline"
+        text: "Order History"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "CheckOrder"
+
+    DrawerClickableItem:
+        icon: "package-variant-closed"
+        text: "Inventory"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "Inventory"
+
+    DrawerClickableItem:
+        icon: "cash"
+        text: "Ledger"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "Ledger"
+
+    MDNavigationDrawerDivider:
+
+    MDNavigationDrawerLabel:
+        text: "Logout"
+
+    DrawerClickableItem:
+        icon: "logout"
+        text: "Logout"
+        on_press:
+            root.nav_drawer.set_state("close")
+            root.screen_manager.current = "Home"
+
+
+<HomeScreen>:
+    FitImage:
+        source: 'Project_Images/candlehome.jpeg'
+        opacity: .5
+
+    MDBoxLayout:
+        size_hint: .8,.8
+        pos_hint: {'center_x':.5, 'center_y':.5}
+        background_color: (1, 0, 0, 0.5)  # RGBA format (Red, Green, Blue, Alpha)
+
+    MDLabel:
+        text: "Candlique"
+        font_size: "100px"
+        halign: "center"
+        pos_hint: {'center_x':.5, 'center_y':.8}
+
+    MDRaisedButton:
+        md_bg_color: "FFF9CE"
+        text_color:"a0522d"
+        line_color: "a0522d"
+        line_width: 2
+        font_size: 40
+        size_hint: .3, .08
+        pos_hint: {'center_x':.3, 'center_y':.3}
+        style: "standard"
+        text: "Sign up"
+        on_press:
+            root.go_signup()
+            app.changed()
+
+    MDRaisedButton:
+        md_bg_color: "FFF9CE"
+        text_color:"a0522d"
+        line_color: "a0522d"
+        line_width: 2
+        font_size: 40
+        size_hint: .3, .08
+        pos_hint: {'center_x':.7, 'center_y':.3}
+        style: "standard"
+        text: 'Login'
+        on_press:
+            root.go_login()
+            app.changed()
+
+<SignupScreen>:
+    FitImage:
+        source: 'Project_Images/raceimage.jpeg'
+        opacity: .5
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.8}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_home()
+                    app.changed()
+
+            MDLabel:
+                text: "Sign up"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+        MDBoxLayout:
+            orientation:"vertical"
+            md_bg_color: "ffffff"
+            padding: 25
+            spacing: dp(15)
+            opacity:.8
+            size_hint_x: .7
+            pos_hint:{'center_x':.5, 'center_y':.5}
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y:  .25
+                size_hint_x: None
+                width: dp(400)
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+                MDLabel:
+                    text: "Username"
+
+                MDTextField:
+                    id: uname
+                    hint_text:"Enter username"
+                    max_text_length: 15
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y:  .25
+                size_hint_x: None
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                width: dp(400)
+
+                MDLabel:
+                    text: "Password"
+
+                MDFloatLayout:
+                    orientation: "horizontal"
+
+                    MDTextField:
+                        id: upass
+                        hint_text:"Enter password"
+                        password: True
+                        icon_left: "key-variant"
+                        pos_hint: {"center_x":.5,"center_y": .5}
+#                        max_text_length: 8
+
+                    MDIconButton:
+                        icon: "eye-off"
+                        pos_hint: {"center_x":.95,"center_y": .5}
+                        theme_text_color: "Hint"
+                        on_release:
+                            self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                            upass.password = False if upass.password is True else True
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint: 1, .25
+                size_hint_x: None
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                width: dp(400)
+
+                MDLabel:
+                    text: "Password (confirmation)"
+
+                MDFloatLayout:
+                    orientation: "horizontal"
+
+                    MDTextField:
+                        id: upass_conf
+                        hint_text:"Enter password again"
+                        password: True
+                        icon_left: "key-variant"
+                        pos_hint: {"center_x":.5,"center_y": .5}
+#                        max_text_length: 8
+
+
+                    MDIconButton:
+                        icon: "eye-off"
+                        pos_hint: {"center_x":.95,"center_y": .5}
+                        theme_text_color: "Hint"
+                        on_release:
+                            self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                            upass_conf.password = False if upass_conf.password is True else True
+
+
+                MDFillRoundFlatButton:
+                    id: signup
+                    text: "SignUp"
+                    text_color: "a0522d"
+                    font_size: "50"
+                    color: "a0522d"
+                    line_color:"a0522d"
+                    opacity: 1
+                    md_bg_color: "FFF9CE"
+                    on_press: root.try_signup()
+                    size_hint: .3, .2
+                    pos_hint: {'center_x':.5, 'center_y':.5}
+
+
+
+<LoginScreen>:
+    FitImage:
+        source: 'Project_Images/raceimage.jpeg'
+        opacity: .5
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.8}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_home()
+                    app.changed()
+
+
+            MDLabel:
+                text: "Login"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+        MDBoxLayout:
+            orientation:"vertical"
+            md_bg_color: "ffffff"
+            padding: 25
+            spacing: dp(15)
+            opacity:.8
+            size_hint_x: .7
+            pos_hint:{'center_x':.5, 'center_y':.5}
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y:  .25
+                size_hint_x: None
+                width: dp(400)
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+                MDLabel:
+                    text: "Username"
+
+                MDTextField:
+                    id: uname
+                    hint_text:"Enter username"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_y:  .25
+                size_hint_x: None
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                width: dp(400)
+
+                MDLabel:
+                    text: "Password"
+
+                MDFloatLayout:
+                    orientation: "horizontal"
+
+                    MDTextField:
+                        id: upass
+                        hint_text:"Enter password"
+                        password: True
+                        icon_left: "key-variant"
+                        pos_hint: {"center_x":.5,"center_y": .5}
+
+
+                    MDIconButton:
+                        icon: "eye-off"
+                        pos_hint: {"center_x":.95,"center_y": .5}
+                        theme_text_color: "Hint"
+                        on_release:
+                            self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                            upass.password = False if upass.password is True else True
+
+
+            MDFillRoundFlatButton:
+                id: signup
+                text: "Login"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                line_color:"a0522d"
+                opacity: 1
+                md_bg_color: "FFF9CE"
+                on_press: root.try_login()
+                size_hint: .3, .05
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+
+<MenuScreen>:
+    FitImage:
+        source: 'Project_Images/menubackground.jpeg'
+        opacity: .5
+
+    MDBoxLayout:
+        orientation: "vertical"
+#        spacing: dp(20)
+        size_hint: 1, .8
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.5}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .3
+                pos_hint: {'center_x':.1, 'center_y':.5}
+
+        MDBoxLayout:
+            orientation:"vertical"
+            spacing:dp(25)
+            size_hint:  .4, .8
+            pos_hint: {'center_x':.75, 'center_y':.4}
+            md_bg_color: '#ffffff'
+            padding:[0,40,0,50]
+            radius: (40, 40, 40, 40)
+
+            MDLabel:
+                text: "Menu"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: .8, .1
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+
+            MDFillRoundFlatButton:
+                id: Take_order
+                style: "filled"
+                text: "Take Order"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+
+            MDFillRoundFlatButton:
+                style: "filled"
+                text: "Check Description"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+            MDFillRoundFlatButton:
+                id: CheckOrder
+                style: "filled"
+                text: "Order History"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+            MDFillRoundFlatButton:
+                id: Inventory
+                style: "filled"
+                text: "Check Inventory"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+            MDFillRoundFlatButton:
+                id: Ledger
+                style: "filled"
+                text: "Check Ledger"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+            MDFillRoundFlatButton:
+                id: create_menu
+                style: "filled"
+                text: "Logout"
+                text_color: "a0522d"
+                font_size: "50"
+                color: "a0522d"
+                md_bg_color: "FFF9CE"
+                spacing: dp(10)
+                on_press:root.screen_change(self)
+                size_hint:  .8, .05
+                pos_hint: {'center_x':.5}
+                radius: (40, 40, 40, 40)
+
+
+<TakeOrderScreen>:
+    name: 'TakeOrder'
+    md_bg_color:"ffefd5"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.5}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .3
+                pos_hint: {'center_x':0, 'center_y':.5}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Order"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, .25
+            spacing: dp(20)
+
+            MDBoxLayout:
+                orientation:"vertical"
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                md_bg_color: "ffffff"
+                radius: 35
+                padding: dp(20)
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+
+                    MDLabel:
+                        text: "Model: "
+                        font_size: "40"
+                        size_hint: .3,1
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+
+                    MDLabel:
+                        id: model
+                        font_size: "40"
+                        text:""
+                        color:"cd5c5c"
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+
+                MDDropDownItem:
+                    id: dropdown_model1
+                    text: "Choose model"
+                    height:"40"
+                    size_hint_y:None
+                    on_release: root.drop_menu(self,dropdown_model1)
+            Image:
+                id: candle_image
+                source: 'Project_Images/candlehome.jpeg'
+#            MDBoxLayout:
+#                orientation:"vertical"
+#                pos_hint: {'center_x':.5, 'center_y':.5}
+#
+#                MDLabel:
+#                    text: "Model"
+#                    halign:"center"
+#                    font_size: "40"
+#                    pos_hint: {'center_x':.5, 'center_y':.5}
+#                    pos_hint: {'center_x': .7, 'center_y': 1}
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, .25
+            spacing: dp(20)
+
+            MDBoxLayout:
+                orientation:"vertical"
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                md_bg_color: "ffffff"
+                radius: 35
+                padding: dp(20)
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    MDLabel:
+                        text: "Wax: "
+                        font_size: "40"
+                        size_hint: .25,1
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                    MDLabel:
+                        id: wax
+                        text:""
+                        color:"cd5c5c"
+                        font_size: 40
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                MDDropDownItem:
+                    id: dropdown_wax
+                    text: "Choose wax"
+                    height:"40"
+                    size_hint_y:None
+                    on_release: root.drop_menu(self,dropdown_wax)
+
+            MDBoxLayout:
+                orientation:"vertical"
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                md_bg_color: "ffffff"
+                radius: 35
+                padding: dp(20)
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    MDLabel:
+                        text: "Amount: "
+                        font_size: "40"
+                        size_hint: .4,1
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                    MDLabel:
+                        id: amount
+                        color:"cd5c5c"
+                        font_size: 40
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                MDDropDownItem:
+                    id: dropdown_amount
+                    text: "Choose amount"
+                    height:"40"
+                    size_hint_y:None
+                    on_release: root.drop_amount(self,dropdown_amount)
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, .25
+            spacing: dp(20)
+
+            MDBoxLayout:
+                orientation:"vertical"
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                md_bg_color: "ffffff"
+                radius: 35
+                padding: dp(20)
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+
+                    MDLabel:
+                        text: "Scent: "
+                        font_size: "40"
+                        size_hint: .3,1
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                    MDLabel:
+                        id: scent
+                        text:""
+                        color:"cd5c5c"
+                        font_size: "40"
+                        pos_hint: {'center_x': .5, 'center_y': .5}
+
+                MDDropDownItem:
+                    id: dropdown_scent
+                    text: "Choose scent"
+                    height:"40"
+                    size_hint_y:None
+                    on_release: root.drop_menu(self, dropdown_scent)
+
+
+            MDBoxLayout:
+                orientation:"vertical"
+                pos_hint: {'center_x':.5, 'center_y':.5}
+                md_bg_color: "ffffff"
+                radius: 35
+                padding: dp(20)
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    MDLabel:
+                        text: "Package: "
+                        font_size: "40"
+                        size_hint: .4,1
+                        pos_hint: {'center_x':.5, 'center_y':.5}
+                    MDLabel:
+                        id: package
+                        text:""
+                        color:"cd5c5c"
+                        pos_hint: {'center_x': .5, 'center_y': .5}
+
+                MDDropDownItem:
+                    id: dropdown_package
+                    text: "Choose package"
+                    height:"40"
+                    size_hint_y:None
+                    on_release: root.drop_package(self, dropdown_package)
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint: 1,.25
+            spacing: 100
+
+            MDRoundFlatIconButton:
+                id: more_candle
+                size_hint: .5,.5
+                text:"Create another candle"
+                icon: "candle"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                pos_hint: {'center_x': .5, 'center_y': .5}
+                on_press:
+                    root.make_more_candle()
+
+            MDRoundFlatIconButton:
+                id: go_to_check
+                size_hint: .5,.5
+                icon: "credit-card-outline"
+                text:"Go to Payment"
+                icon: "candle"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                pos_hint: {'center_x': .5, 'center_y': .5}
+                on_press:
+                    root.go_to_check()
+
+<CheckScreen>:
+    name: 'TakeOrder'
+    md_bg_color:"ffefd5"
+
+    MDFloatLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.95}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                size_hint: .1, .3
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                pos_hint: {'center_x':.0, 'center_y':.5}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Check"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation:"horizontal"
+            pos_hint:{'center_x':.5, 'center_y':.2}
+            spacing: dp(20)
+
+            MDLabel:
+                id:select_item
+                text:"Select: "
+                font_size:40
+                size_hint: .25,.1
+                pos_hint:{'center_x':.05, 'center_y':.3}
+
+            MDRectangleFlatIconButton:
+                id:delete_btn
+                text:"Delete"
+                icon:"delete-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "FFF9CE"
+                size_hint: .2,.1
+                pos_hint: {'center_x':.3, 'center_y':.3}
+                padding:10
+                on_press: root.item_delete()
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint: .25,.1
+                pos_hint: {'center_x':.6, 'center_y':.3}
+                MDLabel:
+                    text: "Total"
+                    font_size:20
+                    size_hint: 1,1
+#                    pos_hint: {'center_x':.5, 'center_y':.5}
+                MDLabel:
+                    id: total_price_label
+                    font_size:50
+                    text:"totalprice"
+#                    pos_hint: {'center_x':.5, 'center_y':.3}
+
+
+            MDRoundFlatIconButton:
+                id: check_button
+                text: "Check"
+                icon:"cart-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                size_hint: .25,.1
+                pos_hint: {'right':1, 'center_y':.3}
+                on_release: root.lets_check()
+
+<SuccessOrderScreen>:
+    name: 'Success'
+    md_bg_color:"ffefd5"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        pos_hint: {'center_x':.5, 'center_y':.5}
+        size_hint: .75,.75
+
+        MDLabel:
+            text:"Ordered Successfully"
+            font_size: 80
+            halign:"center"
+
+        MDRaisedButton:
+            id: back
+            text: "Go back to menu"
+            md_bg_color:"FFC697"
+            text_color:"a0522d"
+            size_hint: .3, .1
+            pos_hint: {'center_x':.5, 'center_y':.5}
+            on_press:
+                root.go_back_to_menu()
+                app.changed()
+
+<DescriptionScreen>:
+    name: 'Description'
+    md_bg_color:"ffefd5"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .9, .9
+        pos_hint: {'center_x':.5, 'center_y':.45}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.5}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                size_hint: .1, .3
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                pos_hint: {'center_x':0, 'center_y':.5}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Description"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.5}
+
+        ScrollView:
+            MDBoxLayout:
+#                id:container_desc
+                orientation:"vertical"
+                adaptive_size:True
+
+                MDGridLayout:
+                    id: container_desc
+                    cols: 4
+                    adaptive_size: True
+                    spacing: "4dp"
+
+<CheckOrderScreen>:
+    name: 'CheckOrder'
+    md_bg_color:"ffefd5"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, 1
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'top':.8}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Order History"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+<InventoryScreen>:
+    name: 'Inventory'
+    md_bg_color:"ffefd5"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.8}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Inventory List"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+            MDRectangleFlatIconButton:
+                id:calculate_btn
+                text:"Calculate"
+                icon:"calculator"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width:2
+                size_hint: .2,.1
+                pos_hint: {'center_x':.9, 'center_y':.8}
+                padding:10
+                on_press: root.calculate_pressed()
+
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: 1,.7
+            pos_hint:{'center_x':.5, 'center_y':.05}
+            spacing:50
+            padding:10
+
+            MDLabel:
+                id: checked_item
+                text:"Please check the item."
+                font_style: 'H5'
+                pos_hint:{'center_x':.05, 'center_y':0}
+                size_hint: .25, .1
+                halign:"center"
+                padding:10
+
+            MDTextField:
+                id: amount_of_inv
+                text:""
+                hint_text: "Amount"
+                mode: "rectangle"
+                size_hint: .25, .12
+                pos_hint: {'center_x':.35, 'center_y':.0}
+
+            MDRectangleFlatIconButton:
+                id: cart
+                text:"Add Cart"
+                icon: "cart-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                size_hint: .25, .1
+                pos_hint: {'center_x':.65, 'center_y':.0}
+                padding:10
+                on_press: root.add_cart()
+
+            MDRectangleFlatIconButton:
+                id: go_purchase
+                text:"Go purchase"
+                icon: "credit-card-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                size_hint: .25, 0.1
+                pos_hint: {'center_x':.95, 'center_y':.0}
+                padding:10
+                on_press: root.go_purchase()
+
+<InventoryOrderScreen>:
+    name: 'InventoryOrder'
+    md_bg_color:"ffefd5"
+
+    MDFloatLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.95}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Inventory Order"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+        MDFloatLayout:
+            orientation:"horizontal"
+            pos_hint:{'center_x':.5, 'center_y':.2}
+            spacing: dp(20)
+
+            MDLabel:
+                id:select_item
+                text:"Select: "
+                font_size:40
+                size_hint: .25,.1
+                pos_hint:{'center_x':.05, 'center_y':.3}
+
+            MDRectangleFlatIconButton:
+                id:delete_btn
+                text:"Delete"
+                icon:"delete-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "FFF9CE"
+                size_hint: .2,.1
+                pos_hint: {'center_x':.3, 'center_y':.3}
+                padding:10
+                on_press: root.item_delete()
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint: .25,.1
+                pos_hint: {'center_x':.6, 'center_y':.3}
+                MDLabel:
+                    text: "Total"
+                    font_size:20
+                    size_hint: 1,1
+#                    pos_hint: {'center_x':.5, 'center_y':.5}
+                MDLabel:
+                    id: total_price_label
+                    font_size:50
+                    text:"totalprice"
+#                    pos_hint: {'center_x':.5, 'center_y':.3}
+
+            MDRectangleFlatIconButton:
+                id: make_purchase
+                text:"Purchase"
+                icon: "credit-card-outline"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                size_hint: .25, .1
+                pos_hint: {'right':1, 'center_y':.3}
+                on_press: root.make_purchase()
+
+
+
+<LedgerScreen>:
+    name: 'Ledger'
+    md_bg_color:"ffefd5"
+
+    MDFloatLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        size_hint: .75, .75
+        pos_hint: {'center_x':.5, 'center_y':.5}
+
+        MDFloatLayout:
+            orientation: "horizontal"
+            size_hint: .9, .1
+            pos_hint: {'center_x':.5, 'center_y':.95}
+            halign: "center"
+
+            MDRaisedButton:
+                id: back
+                text: "<< Back"
+                md_bg_color:"FFC697"
+                text_color:"a0522d"
+                size_hint: .1, .03
+                pos_hint: {'center_x':0, 'center_y':.8}
+                on_press:
+                    root.go_back_to_menu()
+                    app.changed()
+
+            MDLabel:
+                text: "Ledger"
+                font_size: "50"
+                halign: "center"
+                font_size: 60
+                size_hint: 1, .1
+                pos_hint: {'center_x':.5, 'center_y':.8}
+
+        MDBoxLayout:
+            size_hint: .3, 0.1
+            pos_hint: {'center_x':.5, 'center_y':.8}
+            orientation: "horizontal"
+
+            MDRectangleFlatIconButton:
+                id: date_descending
+                text: "Date Descending"
+                icon: "sort-calendar-ascending"
+                md_bg_color: "FFF9CE"
+                icon_color:"a0522d"
+                text_color:"a0522d"
+                line_color: "a0522d"
+                line_width: 2
+                pos_hint: {'center_x':.3, 'center_y':.5}
+                size_hint: .1,.8
+                on_press: root.date_descending_pressed()
+
